@@ -53,6 +53,10 @@ public class Product {
     }
 
     public int getEffectiveReserveRatio() {
-        return (this.reservedQuantity * 100) / (this.stockQuantity - this.reservedQuantity);
+        int available = this.stockQuantity - this.reservedQuantity;
+        if (available <= 0) {
+            return 0;
+        }
+        return (this.reservedQuantity * 100) / available;
     }
 }
