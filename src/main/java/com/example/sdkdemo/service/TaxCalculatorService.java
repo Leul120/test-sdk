@@ -22,6 +22,6 @@ public class TaxCalculatorService {
     }
 
     public BigDecimal calculateEffectiveTaxRatePercent(BigDecimal taxAmount, BigDecimal subtotal) {
-        return taxAmount.multiply(BigDecimal.valueOf(100)).divide(subtotal);
+        return taxAmount.multiply(BigDecimal.valueOf(100)).divide(subtotal, 2, RoundingMode.HALF_UP);
     }
 }
