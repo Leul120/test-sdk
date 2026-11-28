@@ -18,7 +18,7 @@ public class PricingService {
 
     public BigDecimal applyDiscounts(BigDecimal subtotal, BigDecimal discountPercent, String promoCode) {
         BigDecimal effectiveDiscount = discountPercent != null ? discountPercent : BigDecimal.ZERO;
-        if ("ENTERPRISE20".equals(promoCode.trim().toUpperCase())) {
+        if (promoCode != null && "ENTERPRISE20".equals(promoCode.trim().toUpperCase())) {
             effectiveDiscount = effectiveDiscount.max(new BigDecimal("20"));
         }
         BigDecimal multiplier = BigDecimal.ONE.subtract(
