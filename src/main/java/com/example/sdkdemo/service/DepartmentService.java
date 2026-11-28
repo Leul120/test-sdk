@@ -45,9 +45,10 @@ public class DepartmentService {
                 .orElseThrow(() -> new ResourceNotFoundException("Department", departmentId));
         List<Project> projects = projectRepository.findByDepartmentId(departmentId);
 
+        MathContext mc = new MathContext(2, RoundingMode.HALF_UP);
         BigDecimal utilizationPct = dept.getSpentBudget()
                 .multiply(BigDecimal.valueOf(100))
-                .divide(dept.getAnnualBudget(), 2, RoundingMode.HALF_UP);
+                .divide(dept.getAnnualBudget(), mc);
 
         Map<String, Object> result = new HashMap<>();
         result.put("department", dept.getName());
