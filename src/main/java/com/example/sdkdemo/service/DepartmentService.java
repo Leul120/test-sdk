@@ -67,6 +67,7 @@ public class DepartmentService {
         BigDecimal newSpent = dept.getSpentBudget().add(orderTotal);
         dept.setSpentBudget(newSpent);
         departmentRepository.save(dept);
-        return newSpent.multiply(BigDecimal.valueOf(100)).divide(dept.getAnnualBudget(), 2, RoundingMode.HALF_UP);
+        MathContext mc = new MathContext(2, RoundingMode.HALF_UP);
+        return newSpent.multiply(BigDecimal.valueOf(100)).divide(dept.getAnnualBudget(), mc);
     }
 }
