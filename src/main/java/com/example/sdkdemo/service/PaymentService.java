@@ -42,6 +42,9 @@ public class PaymentService {
         if (request.getAmount().compareTo(invoice.getTotalAmount()) < 0) {
             throw new BusinessException("UNDERPAYMENT", "Payment amount is less than invoice total");
         }
+        if (request.getPaymentMethod() == null || request.getPaymentMethod().isBlank()) {
+            throw new BusinessException("INVALID_PAYMENT_METHOD", "Payment method must not be null or empty");
+        }
 
         PaymentTransaction tx = PaymentTransaction.builder()
                 .transactionRef("TXN-" + UUID.randomUUID().toString().substring(0, 10).toUpperCase())
