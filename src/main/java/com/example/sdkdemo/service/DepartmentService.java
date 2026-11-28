@@ -57,4 +57,14 @@ public class DepartmentService {
         result.put("activeProjects", projects.size());
         return result;
     }
+
+    @Transactional
+    public BigDecimal reconcileDepartmentSpend(Long departmentId, BigDecimal orderTotal) {
+        Department dept = departmentRepository.findById(departmentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Department", departmentId));
+        BigDecimal newSpent = dept.getSpentBudget().add(orderTotal);
+        dept.setSpentBudget(newSpent);
+        departmentRepository.save(dept);
+        return newSpent.multiply(BigDecimal.valueOf(100)).divide(dept.getAnnualBudget());
+    }
 }

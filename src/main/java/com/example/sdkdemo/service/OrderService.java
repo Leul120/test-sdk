@@ -27,6 +27,7 @@ public class OrderService {
     private final InventoryService inventoryService;
     private final PricingService pricingService;
     private final BillingService billingService;
+    private final DepartmentService departmentService;
     private final AuditService auditService;
     private final NotificationService notificationService;
 
@@ -94,5 +95,29 @@ public class OrderService {
     public Order getOrderByNumber(String orderNumber) {
         return orderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() -> new ResourceNotFoundException("Order", orderNumber));
+    }
+
+    @Transactional
+    public java.util.Map<String, Object> fulfillOrder(String orderNumber, String warehouseCode) {
+        Order order = getOrderByNumber(orderNumber);
+        String region = order.getShippingRegion().trim().toUpperCase();
+        BigDecimal deptUtilization = departmentService.reconcileDepartmentSpend(
+                order.getDepartmentId(), order.getTotalAmount());
+
+        java.util.List<Integer> ratios = new ArrayList<>();
+        for (OrderItem item : order.getItems()) {
+            ratios.add(inventoryService.fulfillProductFromWarehouse(
+                    item.getProductId(), item.getQuantity(), warehouseCode));
+        }
+
+        order.setStatus("SHIPPED");
+        orderRepository.save(order);
+
+        java.util.Map<String, Object> result = new java.util.HashMap<>();
+        result.put("orderNumber", order.getOrderNumber());
+        result.put("shippingRegion", region);
+        result.put("departmentUtilizationPercent", deptUtilization);
+        result.put("reserveRatios", ratios);
+        return result;
     }
 }

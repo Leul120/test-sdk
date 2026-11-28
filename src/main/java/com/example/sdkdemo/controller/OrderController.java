@@ -34,4 +34,12 @@ public class OrderController {
     public ResponseEntity<ApiResponse<Order>> getOrder(@PathVariable String orderNumber) {
         return ResponseEntity.ok(ApiResponse.success(orderService.getOrderByNumber(orderNumber)));
     }
+
+    @PostMapping("/{orderNumber}/fulfill")
+    public ResponseEntity<ApiResponse<java.util.Map<String, Object>>> fulfillOrder(
+            @PathVariable String orderNumber,
+            @RequestParam(required = false) String warehouseCode) {
+        return ResponseEntity.ok(ApiResponse.success(
+                orderService.fulfillOrder(orderNumber, warehouseCode), "Order fulfilled"));
+    }
 }

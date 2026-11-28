@@ -51,4 +51,8 @@ public class Product {
     public int getAvailableQuantity() {
         return stockQuantity - reservedQuantity;
     }
+
+    public int getEffectiveReserveRatio() {
+        return (this.reservedQuantity * 100) / (this.stockQuantity - this.reservedQuantity);
+    }
 }

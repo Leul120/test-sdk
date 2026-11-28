@@ -46,4 +46,16 @@ public class InventoryService {
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
+
+    @Transactional
+    public int fulfillProductFromWarehouse(Long productId, int quantity, String warehouseOverride) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", productId));
+        String targetWh = warehouseOverride.trim().toUpperCase();
+        if (!targetWh.equals(product.getWarehouseCode().trim().toUpperCase())) {
+            log.info("Cross-warehouse fulfillment from {} to {}", product.getWarehouseCode(), targetWh);
+        }
+        commitReservation(productId, quantity);
+        return product.getEffectiveReserveRatio();
+    }
 }
