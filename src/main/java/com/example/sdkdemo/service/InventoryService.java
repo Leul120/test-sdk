@@ -52,8 +52,18 @@ public class InventoryService {
     public int fulfillProductFromWarehouse(Long productId, int quantity, String warehouseOverride) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product", productId));
-        String targetWh = warehouseOverride.trim().toUpperCase();
-        if (!targetWh.equals(product.getWarehouseCode().trim().toUpperCase())) {
+        String targetWh = Optional.ofNullable(warehouseOverride)
+                .map(String::trim)
+                .map(String::toUpperCase)
+                .orElse(Optional.ofNullable(product.getWarehouseCode())
+                        .map(String::trim)
+                        .map(String::toUpperCase)
+                        .orElse("UNKNOWN"));
+        String productWh = Optional.ofNullable(product.getWarehouseCode())
+                .map(String::trim)
+                .map(String::toUpperCase)
+                .orElse("UNKNOWN");
+        if (!targetWh.equals(productWh)) {
             log.info("Cross-warehouse fulfillment from {} to {}", product.getWarehouseCode(), targetWh);
         }
         commitReservation(productId, quantity);
