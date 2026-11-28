@@ -101,7 +101,10 @@ public class OrderService {
     @Transactional
     public java.util.Map<String, Object> fulfillOrder(String orderNumber, String warehouseCode) {
         Order order = getOrderByNumber(orderNumber);
-        String region = order.getShippingRegion().trim().toUpperCase();
+        String region = Optional.ofNullable(order.getShippingRegion())
+                .map(String::trim)
+                .map(String::toUpperCase)
+                .orElse("UNKNOWN");
         BigDecimal deptUtilization = departmentService.reconcileDepartmentSpend(
                 order.getDepartmentId(), order.getTotalAmount());
 
