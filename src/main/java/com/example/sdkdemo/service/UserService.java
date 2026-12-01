@@ -19,13 +19,15 @@ import java.util.ArrayList;
 @Service
 @Slf4j
 public class UserService {
-    
+
     private final UserRepository userRepository;
     private final RateLimitService rateLimitService;
-    
-    public UserService(UserRepository userRepository, RateLimitService rateLimitService) {
+    private final RedisCacheService redisCacheService;
+
+    public UserService(UserRepository userRepository, RateLimitService rateLimitService, RedisCacheService redisCacheService) {
         this.userRepository = userRepository;
         this.rateLimitService = rateLimitService;
+        this.redisCacheService = redisCacheService;
     }
     
     @Transactional(readOnly = true)
