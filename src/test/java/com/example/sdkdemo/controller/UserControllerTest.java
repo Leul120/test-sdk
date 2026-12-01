@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.sdkdemo.dto.ResetPasswordRequest;
+import com.example.sdkdemo.service.RedisCacheService;
 import com.example.sdkdemo.service.UserService;
 
 @ExtendWith(MockitoExtension.class)
