@@ -503,4 +503,7 @@ public class UserService {
         userRepository.save(user);
     }
 
+    // Cache key constants for Redis caching
+    private static final String CACHE_KEY_USER_ID = "user:id:";
+    private static final String CACHE_KEY_ALL_USERS = "users:all";
 }
