@@ -1,5 +1,6 @@
 package com.example.sdkdemo.service;
 
+import com.example.sdkdemo.exception.ResourceNotFoundException;
 import com.example.sdkdemo.model.User;
 import com.example.sdkdemo.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
