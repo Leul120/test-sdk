@@ -14,6 +14,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.sdkdemo.exception.ResourceNotFoundException;
 import com.example.sdkdemo.model.User;
 import com.example.sdkdemo.repository.UserRepository;
+import com.example.sdkdemo.service.RateLimitService;
+import com.example.sdkdemo.service.RedisCacheService;
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
