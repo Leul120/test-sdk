@@ -467,6 +467,35 @@ public class UserService {
         return summary;
     }
 
+    @Cacheable(value = "user", key = CACHE_KEY_USER_ID + "#id")
+    public User getUserByIdCached(Long id) {
+        log.debug("Fetching user from cache: {}", id);
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", id));
+    }
+
+    @Cacheable(value = "users", key = CACHE_KEY_ALL_USERS)
+    public Iterable<User> getAllUsersCached() {
+        log.debug("Fetching all users from cache");
+        return userRepository.findAll();
+    }
+
+    @CachePut(value = "user", key = CACHE_KEY_USER_ID + "#id")
+    public User updateCachedUser(Long id, User user) {
+        log.debug("Updating cache for user: {}", id);
+        return userRepository.save(user);
+    }
+
+    @CacheEvict(value = "user", key = CACHE_KEY_USER_ID + "#id")
+    public void evictCachedUser(Long id) {
+        log.debug("Evicting cache for user: {}", id);
+    }
+
+    @CacheEvict(value = "users", allEntries = true)
+    public void evictAllCachedUsers() {
+        log.debug("Evicting all user caches");
+    }
+
     public void resetPassword(String email, String newPassword) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User", email));
