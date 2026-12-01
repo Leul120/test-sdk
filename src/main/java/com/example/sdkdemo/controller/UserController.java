@@ -604,7 +604,13 @@ public ResponseEntity<ApiResponse<User>> createUser(@Valid @RequestBody CreateUs
             jakarta.servlet.http.HttpServletRequest httpRequest) {
         String clientKey = "sync:" + httpRequest.getRemoteAddr();
         Map<String, Object> result = userService.syncDepartmentUsers(sourceDept, request, clientKey);
-        return ResponseEntity.ok(ApiResponse.success(result, "Department sync completed"));
+return ResponseEntity.ok(ApiResponse.success(result, "Department sync completed"));
     }
 
+    @PostMapping("/users/reset-password")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(
+            @RequestBody @Valid ResetPasswordRequest request) {
+        userService.resetPassword(request.getEmail(), request.getNewPassword());
+        return ResponseEntity.ok(ApiResponse.success(null, "Password reset successfully"));
+    }
 }
