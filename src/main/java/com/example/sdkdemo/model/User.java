@@ -41,6 +41,11 @@ public class User {
     private String phone;
     private String department;
     
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, max = 100, message = "Password must be between 8 and 100 characters")
+    @Column(nullable = false)
+    private String password;
+    
     @Builder.Default
     @Column(nullable = false)
     private Boolean active = true;
