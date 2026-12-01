@@ -2,6 +2,7 @@ package com.example.sdkdemo.controller;
 
 import com.example.sdkdemo.dto.ApiResponse;
 import com.example.sdkdemo.dto.CreateUserRequest;
+import com.example.sdkdemo.dto.ResetPasswordRequest;
 import com.example.sdkdemo.dto.UpdateUserRequest;
 import com.example.sdkdemo.model.User;
 import com.example.sdkdemo.service.UserService;
