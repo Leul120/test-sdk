@@ -21,12 +21,15 @@ class UserControllerTest {
     @Mock
     private UserService userService;
 
+    @Mock
+    private RedisCacheService redisCacheService;
+
     @InjectMocks
     private UserController userController;
 
     @BeforeEach
     void setUp() {
-        userController = new UserController(userService);
+        userController = new UserController(userService, redisCacheService);
     }
 
     @Test
