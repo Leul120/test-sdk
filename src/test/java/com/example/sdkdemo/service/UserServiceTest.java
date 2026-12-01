@@ -23,12 +23,18 @@ class UserServiceTest {
     @Mock
     private UserRepository userRepository;
 
+    @Mock
+    private RateLimitService rateLimitService;
+
+    @Mock
+    private RedisCacheService redisCacheService;
+
     @InjectMocks
     private UserService userService;
 
     @BeforeEach
     void setUp() {
-        userService = new UserService(userRepository, null);
+        userService = new UserService(userRepository, rateLimitService, redisCacheService);
     }
 
     @Test
