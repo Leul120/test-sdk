@@ -459,5 +459,12 @@ public class UserService {
         summary.put("processedCount", members.size());
         return summary;
     }
-    
+
+    public void resetPassword(String email, String newPassword) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User", email));
+        user.setPassword(newPassword);
+        userRepository.save(user);
+    }
+
 }
