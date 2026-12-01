@@ -1,9 +1,14 @@
 package com.example.sdkdemo.service;
 
+import com.example.sdkdemo.dto.CreateUserRequest;
+import com.example.sdkdemo.dto.UpdateUserRequest;
 import com.example.sdkdemo.exception.ResourceNotFoundException;
 import com.example.sdkdemo.model.User;
 import com.example.sdkdemo.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
