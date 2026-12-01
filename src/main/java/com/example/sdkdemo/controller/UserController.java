@@ -32,9 +32,11 @@ import java.time.LocalDateTime;
 public class UserController {
 
     private final UserService userService;
+    private final RedisCacheService redisCacheService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, RedisCacheService redisCacheService) {
         this.userService = userService;
+        this.redisCacheService = redisCacheService;
     }
 
     /**
