@@ -317,51 +317,21 @@ public class UserService {
     }
     
     @Transactional(readOnly = true)
-    public List<User> searchUsers(String name, String email, String role, String department, Boolean active) {
+public List<User> searchUsers(String name, String email, String role, String department, Boolean active) {
         log.debug("Searching users with filters - name: {}, email: {}, role: {}, department: {}, active: {}", 
                 name, email, role, department, active);
         
         try {
-            // Potential runtime error: null pointer if repository returns null
-            List<User> allUsers = userRepository.findAll();
-            if (allUsers == null) {
-                allUsers = new ArrayList<>(); // Fix: initialize if null
-            }
+            // Use efficient repository query instead of findAll() to avoid N+1/pagination issues
+            return userRepository.searchUsers(name, email, role, department, active);
             
-            // Potential runtime error: null pointer during filtering
-            return allUsers.stream()
-                    .filter(user -> {
-                        try {
-                            // Multiple potential null pointer exceptions
-                            boolean nameMatch = name == null || name.isEmpty() || 
-                                    (user.getName() != null && user.getName().toLowerCase().contains(name.toLowerCase()));
-                            boolean emailMatch = email == null || email.isEmpty() || 
-                                    (user.getEmail() != null && user.getEmail().toLowerCase().contains(email.toLowerCase()));
-                            boolean roleMatch = role == null || role.isEmpty() || 
-                                    (user.getRole() != null && user.getRole().equalsIgnoreCase(role));
-                            boolean departmentMatch = department == null || department.isEmpty() || 
-                                    (user.getDepartment() != null && user.getDepartment().toLowerCase().contains(department.toLowerCase()));
-                            boolean activeMatch = active == null || 
-                                    (user.getActive() != null && user.getActive().equals(active));
-                            
-                            return nameMatch && emailMatch && roleMatch && departmentMatch && activeMatch;
-                        } catch (NullPointerException e) {
-                            log.warn("Null pointer in user filtering for user ID: {}", 
-                                    user != null ? user.getId() : "null");
-                            return false;
-                        }
-                    })
-                    .collect(java.util.stream.Collectors.toList());
-                    
-        } catch (NullPointerException e) {
-            log.error("Null pointer exception during user search", e);
-            throw new RuntimeException("Error during user search: null value encountered", e);
         } catch (Exception e) {
             log.error("Error during user search", e);
             throw new RuntimeException("Error during user search", e);
         }
     }
 
+    @Transactional(readOnly = true)
     public java.util.Map<String, Object> getDepartmentSummary(String department) {
         log.info("Generating department summary for: {}", department);
         java.util.List<User> users = userRepository.findUsersByDepartmentNative(department);
