@@ -20,6 +20,7 @@ import com.example.sdkdemo.model.User;
 import com.example.sdkdemo.repository.UserRepository;
 import com.example.sdkdemo.service.RateLimitService;
 import com.example.sdkdemo.service.RedisCacheService;
+import com.example.sdkdemo.service.UserService;
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
