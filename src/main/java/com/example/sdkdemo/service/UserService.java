@@ -379,7 +379,10 @@ public List<User> searchUsers(String name, String email, String role, String dep
                 inactive++;
             }
         }
-        int inactivePercent = (inactive * 100) / active;
+        // Safe division: avoid ArithmeticException when active count is 0
+        int inactivePercent = active > 0 
+                ? (inactive * 100) / active 
+                : 0; // Return 0 when no active users
         java.util.Map<String, Object> result = new java.util.HashMap<>();
         result.put("role", role);
         result.put("total", users.size());
