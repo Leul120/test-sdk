@@ -344,7 +344,10 @@ public List<User> searchUsers(String name, String email, String role, String dep
                 activeCount++;
             }
         }
-        int activeRatio = totalUsers / activeCount;
+        // Safe division: avoid ArithmeticException when activeCount is 0
+        double activeRatio = activeCount > 0 
+                ? (double) totalUsers / activeCount 
+                : totalUsers; // Return total when no active users
         java.util.Map<String, Object> summary = new java.util.HashMap<>();
         summary.put("department", department);
         summary.put("totalUsers", totalUsers);
