@@ -17,7 +17,10 @@ public class TaxCalculatorService {
     );
 
     public BigDecimal calculateTax(BigDecimal taxableAmount, String shippingRegion) {
-        String normalizedRegion = shippingRegion.trim().toUpperCase();
+        String normalizedRegion = Optional.ofNullable(shippingRegion)
+                .map(String::trim)
+                .map(String::toUpperCase)
+                .orElse("");
         BigDecimal rate = REGION_TAX_RATES.getOrDefault(normalizedRegion, new BigDecimal("0.0500"));
         return taxableAmount.multiply(rate).setScale(2, RoundingMode.HALF_UP);
     }
