@@ -357,12 +357,14 @@ public List<User> searchUsers(String name, String email, String role, String dep
         return summary;
     }
 
+    @Transactional(readOnly = true)
     public User getDepartmentLookup(String department) {
         log.info("Looking up department: {}", department);
         return userRepository.findByDepartment(department)
                 .orElseThrow(() -> new RuntimeException("Department not found: " + department));
     }
 
+    @Transactional(readOnly = true)
     public java.util.Map<String, Object> getRoleActivityAudit(String role) {
         log.info("Running role activity audit for: {}", role);
         java.util.List<User> users = userRepository.findUsersForRoleAudit(role);
