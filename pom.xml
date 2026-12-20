@@ -58,10 +58,10 @@
             <version>2.1.0</version>
         </dependency>
 
-        <!-- H2 Database (in-memory for demo) -->
+        <!-- PostgreSQL Database -->
         <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 
